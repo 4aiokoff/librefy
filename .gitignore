@@ -1,0 +1,18 @@
+# Dependencies & build output
+node_modules/
+dist/
+build/
+.build_cache/
+
+# Local user data, extracted album art cache, library index, and personal state
+data/
+*.log
+
+# Local machine launcher shortcuts
+launch-librefy.sh
+Librefy.desktop
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,60 @@
+{
+  "name": "librefy",
+  "version": "1.0.0",
+  "author": "4aiokoff",
+  "homepage": "https://github.com/4aiokoff/librefy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/4aiokoff/librefy.git"
+  },
+  "description": "Librefy - Fast, ad-free local desktop music player with a dark vibrant-blue UI, weekly listening stats, 10-band EQ, Slowed+Reverb DSP, and synced lyrics.",
+  "main": "src/main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/paths.js && node --check src/store.js && node --check src/scanner.js && node --check src/audio.js && node --check src/app.js",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "build:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "music-metadata": "^11.0.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "org.librefy.app",
+    "productName": "Librefy",
+    "icon": "src/icon.png",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "src/icon.ico",
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "linux": {
+      "icon": "src/icon.png",
+      "target": [
+        "AppImage"
+      ],
+      "category": "AudioVideo;Audio;Music;Player"
+    },
+    "mac": {
+      "icon": "src/icon.png",
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.music"
+    }
+  }
+}

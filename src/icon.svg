@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="librefyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b88ff"/>
+      <stop offset="100%" stop-color="#1255cc"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#librefyGrad)"/>
+  <!-- Stylized geometric 'L' + audio bars -->
+  <rect x="34" y="30" width="14" height="68" rx="7" fill="#ffffff"/>
+  <rect x="34" y="84" width="52" height="14" rx="7" fill="#ffffff"/>
+  <rect x="62" y="48" width="10" height="26" rx="5" fill="#ffffff" opacity="0.9"/>
+  <rect x="80" y="34" width="10" height="40" rx="5" fill="#ffffff" opacity="0.9"/>
+</svg>

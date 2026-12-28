@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Librefy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Custom Window Title Strip -->
+    <div class="title-strip">
+      <div class="title-brand">
+        <svg width="16" height="16" viewBox="0 0 128 128">
+          <rect x="6" y="6" width="116" height="116" rx="30" fill="#1d75ff"/>
+          <rect x="34" y="30" width="14" height="68" rx="7" fill="#fff"/>
+          <rect x="34" y="84" width="52" height="14" rx="7" fill="#fff"/>
+          <rect x="62" y="48" width="10" height="26" rx="5" fill="#fff"/>
+          <rect x="80" y="34" width="10" height="40" rx="5" fill="#fff"/>
+        </svg>
+        <span>Librefy</span>
+      </div>
+      <div class="title-center-label" id="window-title-label">Librefy Local</div>
+      <div class="window-controls">
+        <button class="win-btn" id="win-min" title="Minimize">
+          <svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="5.5" width="8" height="1" fill="currentColor"/></svg>
+        </button>
+        <button class="win-btn" id="win-max" title="Maximize">
+          <svg width="12" height="12" viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+        </button>
+        <button class="win-btn close" id="win-close" title="Close">
+          <svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+      <div class="top-nav-left">
+        <button class="nav-circle-btn" id="btn-app-menu" title="Menu & Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+        </button>
+        <button class="nav-circle-btn" id="btn-back" title="Go back" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="nav-circle-btn" id="btn-forward" title="Go forward" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="top-nav-center">
+        <button class="home-btn active" id="btn-home" title="Home">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V20h4.5v-6a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v6H20V7.577l-7.5-4.33zm-2-1.732a3 3 0 0 1 3 0l7.5 4.33a2 2 0 0 1 1 1.732V21a1 1 0 0 1-1 1h-6.5a1 1 0 0 1-1-1v-6h-3v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.577a2 2 0 0 1 1-1.732l7.5-4.33z"/></svg>
+        </button>
+        <div class="global-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="text" id="global-search-input" placeholder="What do you want to play?" autocomplete="off" />
+          <button class="search-clear-btn hidden" id="search-clear-btn" title="Clear search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+          <div class="search-divider"></div>
+          <button class="browse-btn" id="btn-browse" title="Browse Library & Genres">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="top-nav-right">
+        <button class="icon-pill-btn" id="btn-rescan" title="Rescan local music folders">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </button>
+        <button class="icon-pill-btn" id="btn-stats" title="Listening Stats (Weekly)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </button>
+        <button class="icon-pill-btn" id="btn-activity" title="Queue & Activity">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <button class="avatar-btn" id="btn-settings" title="Settings & Folders">
+          <div class="avatar-inner" id="avatar-initial">D</div>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Column Workspace -->
+    <div class="workspace">
+      <!-- Left Sidebar: Your Library -->
+      <aside class="left-sidebar" id="left-sidebar">
+        <div class="library-header">
+          <button class="library-title-btn" id="btn-toggle-sidebar" title="Collapse / Expand Your Library">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 22a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1zM15.5 2.134A1 1 0 0 0 14 3v18a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V6.464a1 1 0 0 0-.5-.866l-6-3.464zM9 2a1 1 0 0 0-1 1v18a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1z"/></svg>
+            <span>Your Library</span>
+          </button>
+          <div class="library-actions">
+            <button class="lib-icon-btn" id="btn-create-menu" title="Create playlist or add folder">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button class="lib-icon-btn hide-collapsed" id="btn-expand-lib" title="Show more">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="library-pills hide-collapsed" id="library-pills">
+          <button class="pill" data-lib-filter="playlists">Playlists</button>
+          <button class="pill" data-lib-filter="artists">Artists</button>
+          <button class="pill" data-lib-filter="albums">Albums</button>
+        </div>
+
+        <div class="library-filter-row hide-collapsed">
+          <div class="lib-search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="text" id="lib-search-input" placeholder="Search in Your Library" />
+          </div>
+          <button class="lib-sort-btn" id="btn-lib-sort" title="Sort library">
+            <span id="lib-sort-label">Recents</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+          </button>
+        </div>
+
+        <div class="library-list" id="library-list"></div>
+      </aside>
+
+      <div class="resizer" id="left-resizer"></div>
+
+      <!-- Center Main View -->
+      <main class="main-view" id="main-view">
+        <div class="main-gradient-bg" id="main-gradient-bg"></div>
+        <div class="main-content" id="main-content"></div>
+      </main>
+
+      <!-- Right Sidebar -->
+      <aside class="right-sidebar" id="right-sidebar">
+        <div class="right-header">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <button class="lib-icon-btn" id="btn-close-right" title="Hide Now Playing panel" style="width:28px;height:28px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/><path d="M9 9l3 3-3 3"/></svg>
+            </button>
+            <div class="right-title" id="right-panel-title">Now Playing</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:2px;">
+            <button class="lib-icon-btn" id="btn-right-more" title="More options" style="width:28px;height:28px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+            </button>
+            <button class="lib-icon-btn" id="btn-right-expand" title="Fullscreen Cinema Mode" style="width:28px;height:28px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="right-body" id="right-body"></div>
+      </aside>
+    </div>
+
+    <!-- Bottom Player Bar -->
+    <footer class="player-bar">
+      <div class="player-left">
+        <div class="player-cover" id="player-cover" title="Open Now Playing"></div>
+        <div class="player-track-info">
+          <div class="player-title" id="player-title">Select a track</div>
+          <div class="player-artist" id="player-artist">Librefy Local</div>
+        </div>
+        <button class="like-check-btn" id="player-like-btn" title="Save to Liked Songs" style="opacity:1;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        </button>
+      </div>
+
+      <div class="player-center">
+        <div class="player-controls">
+          <button class="ctrl-btn" id="btn-shuffle" title="Shuffle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          </button>
+          <button class="ctrl-btn" id="btn-prev" title="Previous">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5a1 1 0 0 1 1 1v12a1 1 0 1 1-2 0V6a1 1 0 0 1 1-1zm3.4 7.86a1 1 0 0 1 0-1.72l9-5.2A1 1 0 0 1 20 6.8v10.4a1 1 0 0 1-1.6.86l-9-5.2z"/></svg>
+          </button>
+          <button class="ctrl-play-btn" id="btn-play-pause" title="Play / Pause (Space)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.14v14l11-7-11-7z"/></svg>
+          </button>
+          <button class="ctrl-btn" id="btn-next" title="Next">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 5a1 1 0 0 0-1 1v12a1 1 0 1 0 2 0V6a1 1 0 0 0-1-1zm-3.4 7.86a1 1 0 0 0 0-1.72l-9-5.2A1 1 0 0 0 4 6.8v10.4a1 1 0 0 0 1.6.86l9-5.2z"/></svg>
+          </button>
+          <button class="ctrl-btn" id="btn-repeat" title="Repeat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+        </div>
+        <div class="seek-row">
+          <span class="time-lbl" id="time-current">0:00</span>
+          <div class="progress-wrap" id="seek-bar">
+            <div class="progress-track">
+              <div class="progress-fill" id="seek-fill">
+                <div class="progress-knob"></div>
+              </div>
+            </div>
+          </div>
+          <span class="time-lbl right" id="time-total">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <button class="ctrl-btn hide-mini active" id="btn-rpanel-np" title="Now Playing View">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>
+        </button>
+        <button class="ctrl-btn hide-mini" id="btn-rpanel-lyrics" title="Lyrics">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+        <button class="ctrl-btn hide-mini" id="btn-rpanel-queue" title="Queue">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+        </button>
+        <button class="ctrl-btn hide-mini" id="btn-rpanel-eq" title="Equalizer & Audio FX">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btn-mute" title="Mute (M)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <div class="progress-wrap volume-wrap" id="volume-bar">
+          <div class="progress-track">
+            <div class="progress-fill" id="volume-fill">
+              <div class="progress-knob"></div>
+            </div>
+          </div>
+        </div>
+        <button class="ctrl-btn" id="btn-miniplayer" title="Miniplayer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="6" rx="1" fill="currentColor"/></svg>
+        </button>
+        <button class="ctrl-btn hide-mini" id="btn-fullscreen-np" title="Fullscreen Cinema Mode">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Cinema Overlay -->
+  <div id="fullscreen-overlay" class="fullscreen-overlay hidden">
+    <div class="fs-bg" id="fs-bg"></div>
+    <div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;">
+        <span style="color:var(--accent);">Librefy</span>
+        <span id="fs-context" style="color:var(--text-subdued);">Now Playing</span>
+      </div>
+      <button class="btn-secondary" id="btn-fs-close">Exit Fullscreen (Esc)</button>
+    </div>
+    <div class="fs-content">
+      <div class="fs-cover" id="fs-cover"></div>
+      <div style="max-width:480px;">
+        <h1 id="fs-title" style="font-size:44px;font-weight:900;letter-spacing:-1.5px;margin-bottom:10px;"></h1>
+        <p id="fs-artist" style="font-size:20px;color:var(--text-subdued);margin-bottom:24px;"></p>
+        <canvas id="fs-visualizer" width="460" height="110" style="width:100%;height:110px;"></canvas>
+      </div>
+    </div>
+    <div style="position:relative;z-index:1;text-align:center;color:var(--text-subdued);font-size:13px;">
+      Press Space to Play/Pause • Left/Right to Seek • Esc to Close
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <!-- Context Menu -->
+  <div id="context-menu" class="context-menu hidden"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
